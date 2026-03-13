@@ -1,0 +1,19 @@
+server:
+  port: 8080
+
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: inventory-service
+          uri: http://inventory-service:8083
+          predicates:
+            - Path=/inventory/**
+        - id: payments-service
+          uri: http://payment-service:8082
+          predicates:
+            - Path=/payments/**
+        - id: order-service
+          uri: http://order-service:8081
+          predicates:
+            - Path=/orders/**
